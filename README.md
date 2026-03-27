@@ -48,5 +48,6 @@ Update the Database ID in the Notion nodes.
 
 Set the Webhook URL in your lead form and hit Active!
 
+<img width="1357" height="597" alt="image" src="https://github.com/user-attachments/assets/4c5cbe74-c402-47f9-8a48-bc6db2af6d4f" />
 
 
