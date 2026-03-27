@@ -1,0 +1,370 @@
+{
+  "name": "CRM Automation System",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "options": {
+          "binaryPropertyName": "Email"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -256,
+        -192
+      ],
+      "id": "9e9b52c6-04b3-4e18-9484-96dd2760d95a",
+      "name": "Webhook",
+      "webhookId": "1b74a113-50e9-49da-881b-3ac727036661"
+    },
+    {
+      "parameters": {
+        "sendTo": "murtazasaifuddin5352@gmail.com",
+        "subject": "\"New Lead Received\"",
+        "message": "=Name: {{ $('Webhook').item.json.body.name }}\nEmail: {{ $('Webhook').item.json.body.email }}\nPhone: {{ $('Webhook').item.json.body.phone }}\nMessage: {{ $('Webhook').item.json.body.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        464,
+        -192
+      ],
+      "id": "cbe9898c-d010-4614-b092-4f488b07bc92",
+      "name": "Email Notification for Team",
+      "webhookId": "fcb089df-6ee4-4b3d-9d44-57dde043b70b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "jrLZMnnwvtSswlVP",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1bgZ_rA9g0cuDlqfWxI6ZtS5gyL1p1I5uCnvzNpvM-Ow",
+          "mode": "list",
+          "cachedResultName": "LEAD CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bgZ_rA9g0cuDlqfWxI6ZtS5gyL1p1I5uCnvzNpvM-Ow/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bgZ_rA9g0cuDlqfWxI6ZtS5gyL1p1I5uCnvzNpvM-Ow/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name ": "={{ $json.body.name }}",
+            "Email ": "={{ $json.body.email }}",
+            "Phone": "={{ $json.body.phone }}",
+            "Message": "={{ $json.body.message }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name ",
+              "displayName": "Name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email ",
+              "displayName": "Email ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -32,
+        -192
+      ],
+      "id": "b165e6b0-e191-4f71-ad23-400f7936b4ba",
+      "name": "customer data",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lsFu0n4vyRRnt6SJ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Email '] }}",
+        "subject": "Thanks for contacting us!  ",
+        "message": "=Dear{{ $json['Name '] }},\n\nThank you for contacting \"CodeCraft Systems\". We have successfully received your inquiry and appreciate the opportunity to assist you.\n\nOur team is currently reviewing the details you provided. We pride ourselves on delivering high-quality service, and one of our dedicated specialists will get back to you within the next 24 business hours to discuss your requirements in detail.\n\nIn the meantime, if you have any additional information or urgent questions, please feel free to reply directly to this email.\n\nWe look forward to the possibility of working together and helping you achieve your goals.\n\nBest regards,",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        -192
+      ],
+      "id": "6cd14818-4d46-4f69-840f-6023a76ac2b2",
+      "name": "customer auto reply to lead",
+      "webhookId": "dcbe8957-dd29-4521-a4fa-64cd892b60fa",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "jrLZMnnwvtSswlVP",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "value": "32fc083d-ad6e-8065-9606-ec375e928359",
+          "mode": "list",
+          "cachedResultName": "CRM Automation",
+          "cachedResultUrl": "https://www.notion.so/32fc083dad6e80659606ec375e928359"
+        },
+        "title": "={{ $('Webhook').item.json.body.name }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Email|rich_text",
+              "textContent": "={{ $('Webhook').item.json.body.email }}"
+            },
+            {
+              "key": "Phone|rich_text",
+              "textContent": "={{ $('Webhook').item.json.body.phone }}"
+            },
+            {
+              "key": "Message|rich_text",
+              "textContent": "={{ $('Webhook').item.json.body.message }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        -192
+      ],
+      "id": "f1562f03-c8b4-4383-a439-8de9a6a572b0",
+      "name": "Notion CRM page",
+      "credentials": {
+        "notionApi": {
+          "id": "mYVo1sN1UCzR14hC",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        928,
+        -192
+      ],
+      "id": "114bdc54-0edd-48d2-a3ba-ad453bfbeb51",
+      "name": "Wait",
+      "webhookId": "f7b79ed4-4f6f-4509-8cf9-819f8d08ca53"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.email }}",
+        "subject": "=Quick follow-up / Next steps for  {{ $('Webhook').item.json.body.message }}",
+        "message": "=Hello {{ $('Webhook').item.json.body.email }},\n\nI wanted to follow up on your recent request for {{ $('Webhook').item.json.body.message }}.\n\nWe haven't heard back from you yet, and I wanted to make sure you have everything you need to make a decision. Are you ready to move forward, or would you like to hop on a quick 5-minute call to discuss the details?\n\nLooking forward to hearing from you.\n\nCheers,\nMurtaza",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1136,
+        -192
+      ],
+      "id": "01735958-8031-45a0-8b73-c3dbb7213346",
+      "name": "Follow up Email",
+      "webhookId": "97f32527-8cb9-40c5-92a4-358ec62096c9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "jrLZMnnwvtSswlVP",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "value": "={{ $('Notion CRM page').item.json.id }}",
+          "mode": "id"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Status|rich_text",
+              "textContent": "Follow-up Sent"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1344,
+        -192
+      ],
+      "id": "9b1169f3-fc8e-46f4-bda3-3be39c9d2dc1",
+      "name": "Update a database page",
+      "credentials": {
+        "notionApi": {
+          "id": "mYVo1sN1UCzR14hC",
+          "name": "Notion account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "customer data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Notification for Team": {
+      "main": [
+        [
+          {
+            "node": "Notion CRM page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "customer data": {
+      "main": [
+        [
+          {
+            "node": "customer auto reply to lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "customer auto reply to lead": {
+      "main": [
+        [
+          {
+            "node": "Email Notification for Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion CRM page": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Follow up Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Follow up Email": {
+      "main": [
+        [
+          {
+            "node": "Update a database page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "383c75c6-52d1-45a4-a342-bcccf77ecc30",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "52013681b643154fcda6e97c394b2bf53072674260ae7bc4720385517de425ef"
+  },
+  "id": "K0n4mjhnuprhJFXm",
+  "tags": []
+}
