@@ -47,3 +47,6 @@ Connect your Gmail, Google Sheets, and Notion credentials.
 Update the Database ID in the Notion nodes.
 
 Set the Webhook URL in your lead form and hit Active!
+
+
+
